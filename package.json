@@ -1,0 +1,44 @@
+{
+  "name": "time-series-analytics-api",
+  "version": "1.0.0",
+  "description": "High-Performance Time-Series Analytics API with PostgreSQL, Redis, background workers, and sliding-window rate limiting.",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test": "npm run test:coverage",
+    "test:unit": "jest --config jest.config.js --testPathPattern=tests/unit --forceExit --verbose",
+    "test:integration": "jest --config jest.config.js --testPathPattern=tests/integration --forceExit --verbose --runInBand --testTimeout=60000",
+    "test:coverage": "jest --config jest.config.js --forceExit --verbose --runInBand --coverage --testTimeout=60000",
+    "test:all": "jest --config jest.config.js --forceExit --verbose --runInBand --testTimeout=60000"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "ioredis": "^5.3.2",
+    "node-cron": "^3.0.3",
+    "pg": "^8.12.0",
+    "uuid": "^10.0.0"
+  },
+  "devDependencies": {
+    "@jest/globals": "^29.7.0",
+    "jest": "^29.7.0",
+    "nodemon": "^3.1.4",
+    "supertest": "^7.0.0"
+  },
+  "keywords": [
+    "time-series",
+    "analytics",
+    "postgresql",
+    "redis",
+    "rate-limiting",
+    "background-workers",
+    "nodejs",
+    "express"
+  ],
+  "author": "Analytics Team",
+  "license": "MIT"
+}
